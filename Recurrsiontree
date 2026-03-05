@@ -1,0 +1,156 @@
+import math
+def recursion
+_
+tree(n):
+levels = int(math.log(n, 3)) + 1
+result = []
+total
+cost = 0
+_
+for level in range(levels):
+num
+_
+subproblems = 3 ** level
+subproblem
+_
+size = n / (3 ** level)
+cost
+_per
+_
+node = subproblem
+size
+_
+level
+cost = num
+_
+_
+subproblems * cost
+_per
+_
+node
+total
+cost += level
+cost
+_
+_
+result.append({
+"Level": level,
+"Subproblems": num
+_
+subproblems,
+"Subproblem Size": int(subproblem
+_
+"Cost per Node": int(cost
+_per
+_
+node),
+"Level Cost": int(level
+_
+cost)
+size),
+})
+return result, int(total
+_
+cost)
+def display_
+and
+_
+save():
+input
+_
+sizes = [3, 9, 27, 81, 243]
+output
+text = ""
+_
+for n in input
+sizes:
+_
+output
+_
+text += f"\nRecursion Tree for T({n}) = 3T(n/3) + n\n"
+output
+text += "
+-
+" * 60 + "\n"
+_
+output
+_
+text += "{:<6} {:<15} {:<15} {:<15} {:<15}\n"
+.format(
+"Level"
+,
+"Subproblems"
+,
+"SubproblemSize"
+"Cost/Node"
+,
+,
+"LevelCost"
+)
+table, total = recursion
+_
+tree(n)
+for row in table:
+output
+_
+text += "{:<6} {:<15} {:<15} {:<15} {:<15}\n"
+.format(
+row["Level"],
+row["Subproblems"],
+row["Subproblem Size"],
+row["Cost per Node"],
+row["Level Cost"]
+)
+output
+_
+text += "
+-
+" * 60 + "\n"
+output
+_
+text += f"Total Estimated Cost T({n}) = {total}\n"
+output
+_
+text += "
+-
+" * 60 + "\n"
+output
+_
+text += "\nAsymptotic Analysis using Recursion Tree Method:\n"
+output
+_
+text += "At each level, total cost = n\n"
+output
+_
+text += "Number of levels = log3(n) + 1\n"
+output
+_
+text += "Total Cost = n * log3(n)\n"
+output
+_
+text += "Therefore, T(n) = Θ(n log n)\n"
+print(output
+_
+text)
+with open("tree
+_
+results.txt"
+,
+"w"
+, encoding="utf-8") as file:
+file.write(output
+_
+text)
+if
+__
+name
+__
+== "
+__
+main
+__
+":
+display_
+and
+_
+save()
