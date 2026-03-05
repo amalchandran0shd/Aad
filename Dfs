@@ -1,0 +1,144 @@
+from collections import defaultdict
+class DFSGraph:
+def
+init
+__
+__(self):
+self.graph = defaultdict(list)
+self.time = 0
+self.discovery = {}
+self.finish = {}
+self.parent = {}
+self.edge
+_
+classification = []
+def add
+_
+edge(self, u, v):
+self.graph[u].append(v)
+def dfs(self, start):
+visited = set()
+# Ensure alphabetical order
+for key in self.graph:
+self.graph[key] = sorted(self.graph[key])
+self.
+dfs
+_
+_
+visit(start, visited)
+dfs
+_
+_
+visit(self, u, visited):
+visited.add(u)
+self.time += 1
+self.discovery[u] = self.time
+for v in self.graph[u]:
+if v not in visited:
+self.parent[v] = u
+self.edge
+_
+classification.append((u, v,
+self.
+dfs
+_
+_
+visit(v, visited)
+else:
+# Edge classification
+if v not in self.finish:
+self.edge
+_
+classification.append((u, v,
+elif self.discovery[u] < self.discovery[v]:
+self.edge
+_
+classification.append((u, v,
+else:
+self.edge
+_
+classification.append((u, v,
+"Tree Edge"))
+"Back Edge"))
+"Forward Edge"))
+"Cross Edge"))
+def
+if
+self.time += 1
+self.finish[u] = self.time
+name
+== "
+main
+":
+__
+__
+__
+__
+g = DFSGraph()
+# Add edges from diagram
+edges = [
+('A'
+,
+'B'), ('A'
+,
+'D'), ('A'
+,
+'F'),
+('B'
+,
+'C'), ('B'
+,
+'E'),
+('C'
+,
+'G'), ('C'
+,
+'H'),
+('D'
+,
+'F'),
+('E'
+,
+'C'), ('E'
+,
+'F'),
+('G'
+,
+'E'),
+('H'
+,
+'A')
+]
+for u, v in edges:
+g.add
+_
+edge(u, v)
+g.dfs('A')
+output = ""
+output += "DFS DISCOVERY & FINISH TIMES\n"
+output += "
+-
+"*50 + "\n"
+output += f"{'Vertex':<10}{'Discovery':<15}{'Finish':<15}\n"
+for vertex in sorted(g.discovery):
+output += f"{vertex:<10}{g.discovery[vertex]:<15}{g.finish[vertex]:<15}\n"
+output += "\nEDGE CLASSIFICATION\n"
+output += "
+-
+"*50 + "\n"
+output += f"{'Edge':<15}{'Type':<15}\n"
+for u, v, edge
+_
+type in g.edge
+_
+output += f"{u}->{v:<10}{edge
+_
+classification:
+type:<15}\n"
+print(output)
+with open("dfs
+results.txt"
+,
+_
+file.write(output)
+"w") as file:
